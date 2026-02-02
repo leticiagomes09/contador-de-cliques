@@ -1,0 +1,123 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Centraliza tudo na tela */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    /* Fundo gradiente rosa suave e feminino */
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+    /* Adiciona uma textura sutil de bolinhas (opcional, remova se não gostar) */
+    background-image: radial-gradient(#ffb6c1 10%, transparent 10%),
+                      radial-gradient(#ffb6c1 10%, transparent 10%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    
+    font-family: 'Nunito', sans-serif; /* Fonte arredondada e amigável */
+    color: #884f75; /* Cor de texto rosa escuro/roxo */
+}
+
+/* Estilo do Título Principal */
+h1 {
+    font-family: 'Pacifico', cursive; /* Fonte estilo manuscrita/charmosa */
+    font-size: 3.5rem;
+    color: #f86bb6; /* Rosa Pink vibrante */
+    margin-bottom: 25px;
+    text-shadow: 3px 3px 0px rgba(255, 182, 193, 0.5); /* Sombra rosa suave */
+}
+
+/* Estilo do Container do Contador */
+p {
+    background: rgba(255, 255, 255, 0.9); /* Fundo branco quase opaco */
+    padding: 30px 60px;
+    border-radius: 50px; /* Cantos super arredondados */
+    
+    /* Borda rosa e sombra "fofa" */
+    border: 4px solid #ffc0cb;
+    box-shadow: 0 10px 25px rgba(255, 20, 147, 0.15);
+    
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Estilo do Número (O destaque) */
+#contador {
+    display: block; /* Coloca o número na linha de baixo */
+    font-size: 6rem;
+    font-weight: 800;
+    color: #ff69b4; /* Hot Pink */
+    margin-top: 10px;
+    /* Texto com contorno branco para destacar */
+    -webkit-text-stroke: 2px white; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* --- O BOTÃO INTERATIVO --- */
+
+button {
+    /* Formato de pílula */
+    padding: 18px 45px;
+    border-radius: 50px;
+    border: none;
+    
+    /* Gradiente vibrante no botão */
+    background: linear-gradient(to right, #ff69b4, #f86bb6);
+    
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    
+    /* Sombra rosa brilhante */
+    box-shadow: 0 8px 15px rgba(255, 20, 147, 0.3);
+    
+    /* Transição suave para todas as animações */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho extra no botão (opcional) */
+button::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* ESTADO: Hover (Quando passa o mouse) */
+button:hover {
+    transform: translateY(-5px) scale(1.05); /* Sobe e aumenta um pouco */
+    box-shadow: 0 15px 25px rgba(240, 75, 163, 0.5); /* A sombra fica maior e mais forte */
+    background: linear-gradient(to right, #ff85c1, #f75dac); /* Fica ligeiramente mais claro */
+}
+
+button:hover::after {
+    opacity: 1; /* Ativa o brilho extra */
+}
+
+/* ESTADO: Active (Quando clica/segura) */
+button:active {
+    transform: translateY(2px) scale(0.98); /* Desce e encolhe, parecendo um clique real */
+    box-shadow: 0 2px 5px rgba(224, 72, 191, 0.4); /* Sombra diminui */
+    background: linear-gradient(to right, #e0529e, #f75dac); /* Fica um pouco mais escuro */
+}
